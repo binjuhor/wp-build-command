@@ -36,7 +36,7 @@ use WP_CLI;
  *
  * ## EXAMPLES
  *
- *     wp build twentytwenty
+ *     wp build my-theme
  *     wp build my-plugin --type=plugin
  *     wp build my-theme --source=./packages/my-theme --destination=./dist
  *     wp build my-plugin --version=1.2.0 --force
@@ -76,7 +76,7 @@ final class BuildCommand {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp build twentytwenty
+	 *     wp build my-theme
 	 *     wp build my-plugin --type=plugin
 	 *     wp build my-theme --source=./packages/my-theme --destination=./dist
 	 *     wp build my-plugin --version=1.2.0 --force

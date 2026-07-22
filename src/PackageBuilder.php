@@ -12,12 +12,15 @@ final class PackageBuilder {
 	/** @var string[] */
 	private $excluded_directories = array(
 		'.git', '.github', '.idea', '.vscode', '.claude', '.opencode', '.tmb',
-		'node_modules', 'tests', 'docs', 'plans',
+		'.codex', '.agents', '.gemini', '.kiro', '.cursor', '.qodo',
+		'.gitlab-ci-local', '.phpunit.cache', 'node_modules', 'tests', 'docs', 'plans',
 	);
 
 	/** @var string[] */
 	private $excluded_files = array(
 		'.DS_Store', '.gitkeep', '.gitignore', '.stylelintrc.json',
+		'.lock', '.phpunit.result.cache', '.repomixignore', '.gitlab-ci-local', '.qodo',
+		'CLAUDE.md', 'AGENTS.md', 'GEMINI.md', 'opencode.json',
 	);
 
 	public function build( string $source, string $name, string $output ): void {
@@ -77,6 +80,10 @@ final class PackageBuilder {
 	}
 
 	private function is_excluded( string $relative ): bool {
+		if ( 'global.json' === str_replace( '\\', '/', $relative ) ) {
+			return true;
+		}
+
 		$parts = preg_split( '~[\\\\/]~', $relative ) ?: array();
 		foreach ( $parts as $part ) {
 			if ( in_array( $part, $this->excluded_directories, true ) ) {
@@ -89,7 +96,7 @@ final class PackageBuilder {
 			return true;
 		}
 
-		return 1 === preg_match( '/\.(?:scss|map)$/i', $filename );
+		return 1 === preg_match( '/\.(?:scss|map|lock|log|bak)$/i', $filename );
 	}
 
 	private function create_zip( string $stage, string $name, string $temp_zip ): void {

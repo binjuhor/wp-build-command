@@ -3,14 +3,14 @@
 `wp build` is a WP-CLI command for creating distributable WordPress theme and plugin ZIP archives. It automatically detects the package type and reads the version from standard WordPress headers, so a separate version argument is normally unnecessary.
 
 ```bash
-wp build twentytwenty
+wp build my-theme
 ```
 
-If `twentytwenty/style.css` contains `Version: 1.0.0`, the command creates:
+If `my-theme/style.css` contains `Version: 1.0.0`, the command creates:
 
 ```text
-twentytwenty-1.0.0.zip
-└── twentytwenty/
+my-theme-1.0.0.zip
+└── my-theme/
     ├── style.css
     └── ...
 ```
@@ -100,19 +100,19 @@ The simplest usage is to run the command from a directory containing the theme o
 
 ```text
 projects/
-└── twentytwenty/
+└── my-theme/
     └── style.css
 ```
 
 ```bash
 cd projects
-wp build twentytwenty
+wp build my-theme
 ```
 
 The archive is written to the current directory:
 
 ```text
-projects/twentytwenty-1.0.0.zip
+projects/my-theme-1.0.0.zip
 ```
 
 ### Build from a WordPress installation
@@ -121,14 +121,14 @@ When run in a WordPress installation, the command looks in both the themes and p
 
 ```bash
 cd /path/to/wordpress
-wp build twentytwenty
+wp build my-theme
 wp build my-plugin
 ```
 
 You can specify a WordPress installation from another directory with WP-CLI's global `--path` option:
 
 ```bash
-wp --path=/path/to/wordpress build twentytwenty
+wp --path=/path/to/wordpress build my-theme
 ```
 
 ### Build from an explicit source
@@ -226,6 +226,14 @@ The following development directories are excluded wherever they appear in the s
 .vscode
 .claude
 .opencode
+.codex
+.agents
+.gemini
+.kiro
+.cursor
+.qodo
+.gitlab-ci-local
+.phpunit.cache
 .tmb
 node_modules
 tests
@@ -240,11 +248,24 @@ The following files are also excluded:
 .gitkeep
 .gitignore
 .stylelintrc.json
+.lock
+.phpunit.result.cache
+.repomixignore
+.gitlab-ci-local
+.qodo
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+opencode.json
+global.json (project root)
 *.scss
 *.map
+*.lock
+*.log
+*.bak
 ```
 
-Files such as JSON, Markdown, text, lock files, and `vendor` dependencies are retained because a theme or plugin may need them at runtime.
+Other JSON, Markdown, text, and `vendor` files are retained because a theme or plugin may need them at runtime.
 
 ## Updating and uninstalling
 
