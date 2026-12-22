@@ -32,18 +32,10 @@ php -m | grep -i zip
 
 ## Installation
 
-### Install as a WP-CLI package
-
-After this project has been published to a Git repository, install it using its repository URL:
+Install the command from GitHub:
 
 ```bash
 wp package install https://github.com/binjuhor/wp-build-command.git
-```
-
-For a private repository, use an SSH URL and make sure the current user has access:
-
-```bash
-wp package install git@github.com:binjuhor/wp-build-command.git
 ```
 
 Confirm that WP-CLI loaded the command:
@@ -54,40 +46,6 @@ wp help build
 ```
 
 WP-CLI installs packages for the current operating-system user under `~/.wp-cli/packages/` by default. Run the installation as the same user that will run `wp build`.
-
-### Install from a local checkout
-
-Clone or copy the project, then install it from its directory:
-
-```bash
-git clone https://github.com/binjuhor/wp-build-command.git
-wp package install /path/to/wp-build-command
-```
-
-### Development setup
-
-Install the project dependencies:
-
-```bash
-git clone https://github.com/binjuhor/wp-build-command.git
-cd wp-build-command
-composer install
-```
-
-Load the development checkout for one invocation:
-
-```bash
-wp --require="$PWD/vendor/autoload.php" help build
-```
-
-To load that checkout automatically, add its absolute autoloader path to `~/.wp-cli/config.yml`:
-
-```yaml
-require:
-  - /absolute/path/to/wp-build-command/vendor/autoload.php
-```
-
-Do not use both the global `require` entry and `wp package install` for the same checkout. Choose one loading method.
 
 ## Usage
 
@@ -311,9 +269,12 @@ Remove or rename the previous archive, choose another destination, or intentiona
 
 ## Development and testing
 
-Run the end-to-end test suite with:
+To contribute, clone the repository, install its dependencies, and run the end-to-end test suite:
 
 ```bash
+git clone https://github.com/binjuhor/wp-build-command.git
+cd wp-build-command
+composer install
 composer test
 ```
 
